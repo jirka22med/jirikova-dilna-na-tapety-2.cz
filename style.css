@@ -1,0 +1,314 @@
+/* ═══════════════════════════════════════════════════════════════
+   🚀 JIŘÍKOVA DÍLNA TAPET PRO - KOMPLETNÍ STYLESHEET 🚀
+   ═══════════════════════════════════════════════════════════════
+   Autor: Více admirál Jiřík & Admirál Claude.AI
+   Verze: PRO Edition s mřížkou, rotací, undo/redo
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   📌 ZÁKLADNÍ NASTAVENÍ STRÁNKY (BODY)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+body {
+    font-family: Arial, sans-serif;        /* Hlavní font celé stránky */
+    margin: 0;                              /* Odstraňuje výchozí okraje prohlížeče */
+    padding: 0;                             /* BEZ paddingu - aby container měl plných 1000px! */
+    background-color: #f4f4f9;              /* Světle šedé pozadí celé stránky */
+    color: #333;                            /* Tmavě šedá barva textu */
+    font-size: 0.9em;                       /* Velikost písma (90% výchozí velikosti) */
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   📦 HLAVNÍ KONTEJNER (CENTROVÁNÍ OBSAHU)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.container {
+    max-width: 1000px;                      /* 🎯 FIXNÍ ŠÍŘKA 1000px */
+    width: 100%;                            /* Zabírá celou dostupnou šířku (max 1000px) */
+    justify-items: center;                  /* Zarovnání obsahu na střed (pokud je grid) */
+    margin: 20px auto;                      /* Vertikální mezera + horizontální centrování */
+    padding: 0;                             /* Žádný padding - boxy se roztáhnou na celou šířku */
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   📰 HLAVIČKA STRÁNKY (NADPIS + POPIS)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.header {
+    text-align: center;                     /* Text na střed */
+    margin-bottom: 30px;                    /* Mezera pod hlavičkou */
+}
+
+.header h1 {
+    font-size: 2em;                         /* Velikost nadpisu (200% základní velikosti) */
+    color: #2c3e50;                         /* Tmavě modrá barva nadpisu */
+}
+
+.header p {
+    font-size: 1em;                         /* Základní velikost textu popisku */
+    color: #7f8c8d;                         /* Střední šedá barva popisku */
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   🎛️ OVLÁDACÍ PANELY (GRID KONTEJNER - ROZTAŽENÝ NA 1000PX)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.controls {
+    display: grid;                          /* Grid místo flex pro roztažení na celou šířku */
+    grid-template-columns: repeat(3, 1fr);  /* 3 stejně široké sloupce */
+    gap: 10px;                              /* Menší mezera = větší boxy! */
+    margin-bottom: 30px;                    /* Mezera pod ovládacími panely */
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   🔧 JEDNOTLIVÉ OVLÁDACÍ PANELY (BÍLÉ KARTY)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.control-section {
+    min-width: 600px;                       /* 🎯 VĚTŠÍ ROZMĚR BOXU! */
+    background: #fff;                       /* Bílé pozadí panelu */
+    padding: 12px;                          /* Vnitřní odsazení (mezera uvnitř karty) */
+    border-radius: 6px;                     /* Zaoblené rohy (6px) */
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); /* Jemný stín pod kartou (pro hloubku) */
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   🖼️ GALERIE NAHRANÝCH OBRÁZKŮ
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.gallery {
+    grid-column: 1 / -1;                    /* Galerie zabírá všechny 3 sloupce (celou šířku) */
+    background: #fff;                       /* Bílé pozadí */
+    padding: 12px;                          /* Vnitřní odsazení */
+    border-radius: 6px;                     /* Zaoblené rohy */
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); /* Jemný stín */
+    overflow-x: auto;                       /* Pokud je hodně obrázků, povolí horizontální scrollování */
+    white-space: nowrap;                    /* Obrázky se nezalomí na nový řádek */
+}
+
+.gallery img {
+    max-height: 80px;                       /* Maximální výška náhledu obrázku v galerii */
+    margin-right: 8px;                      /* Mezera mezi obrázky */
+    cursor: pointer;                        /* Kurzor se změní na "ručičku" při najetí myší */
+}
+
+.gallery img:hover {
+    opacity: 0.8;                           /* Při najetí myší se obrázek mírně zprůhlední (efekt) */
+}
+
+.canvas-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+        #wallpaperCanvas {
+            position: relative;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+            overflow: hidden;
+        }
+        .canvas-image {
+            position: absolute;
+            cursor: grab;
+            user-select: none;
+        }
+        .canvas-image.selected {
+            outline: 2px solid #3498db;
+        }
+        .canvas-image:active {
+            cursor: grabbing;
+        }
+        .resize-handle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #3498db;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .resize-handle.nw { cursor: nw-resize; }
+        .resize-handle.ne { cursor: ne-resize; }
+        .resize-handle.sw { cursor: sw-resize; }
+        .resize-handle.se { cursor: se-resize; }
+        .snap-overlay-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .snap-overlay-svg line.image-snap {
+            stroke: #3498db;
+            stroke-width: 1;
+            stroke-dasharray: 5,5;
+        }
+        .snap-overlay-svg line.canvas-edge-snap {
+            stroke: #e74c3c;
+            stroke-width: 2;
+        }
+        .snap-overlay-svg line.canvas-center-snap {
+            stroke: #9b59b6;
+            stroke-width: 1.5;
+            stroke-dasharray: 3,3;
+        }
+        .dimensions {
+            margin: 8px 0;
+            font-size: 0.95em;
+            color: #34495e;
+        }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   🔵 OVLÁDACÍ BODY PRO ZMĚNU VELIKOSTI (RESIZE HANDLES)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.resize-handle {
+    position: absolute;                     /* Absolutní pozicování vůči vybranému obrázku */
+    width: 10px;                            /* Šířka ovládacího bodu */
+    height: 10px;                           /* Výška ovládacího bodu */
+    background-color: #3498db;              /* Modrá barva bodu */
+    border: 2px solid #fff;                 /* Bílý okraj kolem bodu (pro kontrast) */
+    border-radius: 50%;                     /* Kruhový tvar (50% = perfektní kruh) */
+    cursor: pointer;                        /* Kurzor "ručička" při najetí na bod */
+}
+
+/* Různé kurzory pro různé rohy (vizuální nápověda) */
+.resize-handle.nw { cursor: nw-resize; }    /* Severozápadní roh (↖️) */
+.resize-handle.ne { cursor: ne-resize; }    /* Severovýchodní roh (↗️) */
+.resize-handle.sw { cursor: sw-resize; }    /* Jihozápadní roh (↙️) */
+.resize-handle.se { cursor: se-resize; }    /* Jihovýchodní roh (↘️) */
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   📐 SVG MŘÍŽKA (GRID OVERLAY)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#gridOverlay {
+    position: absolute !important;          /* Absolutní pozicování (silou!) */
+    top: 0 !important;                      /* Nahoře přilepeno k plátnu */
+    left: 0 !important;                     /* Vlevo přilepeno k plátnu */
+    width: 100% !important;                 /* Zabírá celou šířku plátna */
+    height: 100% !important;                /* Zabírá celou výšku plátna */
+    pointer-events: none !important;        /* Neblokuje klikání (mřížka je průhledná pro myš) */
+    z-index: 9999 !important;               /* Nahoře nad všemi obrázky */
+    display: none;                          /* Výchozí stav = skrytá */
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   🔘 TLAČÍTKA (OBECNÝ STYL)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.download-btn, .preset-btn, button {
+    padding: 8px 16px;                      /* Vnitřní odsazení tlačítka (vertikální × horizontální) */
+    background-color: #3498db;              /* Modrá barva pozadí */
+    color: white;                           /* Bílá barva textu */
+    border: none;                           /* Bez okraje */
+    border-radius: 4px;                     /* Mírně zaoblené rohy */
+    cursor: pointer;                        /* Kurzor "ručička" */
+    font-size: 0.9em;                       /* Velikost písma */
+    transition: background-color 0.2s;      /* Plynulá změna barvy při hover */
+}
+
+.download-btn:hover, .preset-btn:hover, button:hover {
+    background-color: #2980b9;              /* Tmavší modrá při najetí myší */
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   📋 SEZNAM KLÁVESOVÝCH ZKRATEK
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.controls-list {
+    list-style-type: none;                  /* Bez odrážek */
+    padding: 0;                             /* Bez vnitřního odsazení */
+    font-size: 0.85em;                      /* Menší font */
+}
+
+.controls-list li {
+    margin: 4px 0;                          /* Mezera mezi jednotlivými položkami */
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   💬 MODÁLNÍ OKNO PRO ZPRÁVY
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#messageModal {
+    display: none;                          /* Výchozí stav = skryté */
+    position: fixed;                        /* Fixní pozice (zůstane na obrazovce při scrollování) */
+    top: 50%;                               /* 50% od horního okraje */
+    left: 50%;                              /* 50% od levého okraje */
+    transform: translate(-50%, -50%);       /* Centrování na střed obrazovky */
+    background: #fff;                       /* Bílé pozadí */
+    padding: 15px;                          /* Vnitřní odsazení */
+    border-radius: 6px;                     /* Zaoblené rohy */
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2); /* Stín pro hloubku */
+    text-align: center;                     /* Text na střed */
+    font-size: 0.9em;                       /* Velikost písma */
+    z-index: 1000;                          /* Vysoko nad ostatními elementy */
+}
+
+#messageModal button {
+    margin-top: 8px;                        /* Mezera nad tlačítkem */
+    padding: 6px 12px;                      /* Vnitřní odsazení */
+    background-color: #e74c3c;              /* Červená barva (zavírací tlačítko) */
+    color: white;                           /* Bílý text */
+    border: none;                           /* Bez okraje */
+    border-radius: 4px;                     /* Zaoblené rohy */
+    cursor: pointer;                        /* Kurzor "ručička" */
+    font-size: 0.85em;                      /* Menší font */
+}
+
+#messageModal button:hover {
+    background-color: #c0392b;              /* Tmavší červená při hover */
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   📱 RESPONZIVNÍ DESIGN (PRO MOBILY A TABLETY)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+@media (max-width: 768px) {
+    .controls {
+        flex-direction: column;             /* Panely pod sebou místo vedle sebe */
+        gap: 15px;                          /* Menší mezera mezi panely */
+    }
+    
+    .control-section, .gallery {
+        min-width: 100%;                    /* Panely zabírají celou šířku */
+    }
+    
+    body {
+        padding: 15px;                      /* Menší odsazení stránky na mobilech */
+    }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   🎯 SPECIÁLNÍ TLAČÍTKA (MŘÍŽKA, SNAP)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#gridToggleBtn, #snapToggleBtn {
+    margin-left: 10px;                      /* Mezera vlevo od tlačítka */
+    padding: 8px 15px;                      /* Vnitřní odsazení */
+    background: #3498db;                    /* Modrá barva */
+    color: white;                           /* Bílý text */
+    border: none;                           /* Bez okraje */
+    border-radius: 4px;                     /* Zaoblené rohy */
+    cursor: pointer;                        /* Kurzor "ručička" */
+}
+
+#gridToggleBtn:hover, #snapToggleBtn:hover {
+    background: #2980b9;                    /* Tmavší modrá při hover */
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   📏 NASTAVENÍ ROZMĚRŮ PLÁTNA (INPUT POLE)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.dimensions {
+    margin: 8px 0;                          /* Vertikální mezera */
+    font-size: 0.95em;                      /* Velikost písma */
+    color: #34495e;                         /* Tmavě modrá barva textu */
+}
+
+.dimensions label {
+    display: inline-block;                  /* Label jako inline blok */
+    margin-right: 10px;                     /* Mezera vpravo */
+}
+
+.dimensions input[type="number"] {
+    width: 80px;                            /* Šířka číselného vstupu */
+    padding: 5px;                           /* Vnitřní odsazení */
+    border: 1px solid #ccc;                 /* Šedý okraj */
+    border-radius: 3px;                     /* Lehce zaoblené rohy */
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   🏁 KONEC STYLESHEETU
+   ═══════════════════════════════════════════════════════════════
+   Všechny řádky okomentovány pro perfektní orientaci! 🖖🚀
+   ═══════════════════════════════════════════════════════════════ */

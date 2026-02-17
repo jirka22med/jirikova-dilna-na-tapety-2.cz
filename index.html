@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jiříkova Dílna Tapet PRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HLAVIČKA -->
+        <div class="header">
+            <h1>🖖 Jiříkova Dílna Tapet PRO 🚀</h1>
+            <p>Nahraj obrázky, přetáhni je na plátno a vytvoř si mistrovské dílo!</p>
+            <p>💡 <strong>Tip:</strong> Kolečko myši = velikost | Shift = poměr stran | Ctrl+C/V = kopírovat</p>
+        </div>
+
+        <!-- OVLÁDACÍ PANELY -->
+        <div class="controls">
+            <!-- 1. NAHRÁVÁNÍ OBRÁZKŮ -->
+            <div class="control-section">
+                <h2>1. Nahraj Obrázky</h2>
+                <input type="file" id="imageUpload" multiple accept="image/*">
+            </div>
+
+            <!-- 2. NASTAVENÍ PLÁTNA -->
+            <div class="control-section">
+                <h2>2. Nastavení Plátna</h2>
+                <div class="dimensions">
+                    <label>Šířka: <input type="number" id="canvasWidthInput" value="1920" min="100" max="7680"></label>
+                    <label>Výška: <input type="number" id="canvasHeightInput" value="1080" min="100" max="4320"></label>
+                    <button id="applyDimensionsBtn">Použít</button>
+                </div>
+                <div style="margin-top: 10px;">
+                    <button class="preset-btn" data-width="1920" data-height="1080">Full HD (1920×1080)</button>
+                    <button class="preset-btn" data-width="2560" data-height="1440">2K (2560×1440)</button>
+                    <button class="preset-btn" data-width="3840" data-height="2160">4K (3840×2160)</button>
+                </div>
+            </div>
+
+            <!-- 3. MŘÍŽKA -->
+            <div class="control-section">
+                <h2>3. Mřížka & Souřadnice</h2>
+                <button id="gridToggleBtn">🔲 Zobrazit mřížku</button>
+                <button id="snapToggleBtn">🧲 Přichytávání: VYP</button>
+                <div style="margin-top: 10px;">
+                    <label>Velikost buňky:
+                        <select id="gridSizeSelect">
+                            <option value="50">50px</option>
+                            <option value="100" selected>100px</option>
+                            <option value="200">200px</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 4. OVLÁDÁNÍ VYBRANÉHO OBRÁZKU -->
+            <div class="control-section" id="imageControls">
+                <h2>4. Ovládání Obrázku</h2>
+                <div id="noSelectionMsg">Vyber obrázek na plátně</div>
+                <div id="selectionControls" style="display: none;">
+                    <p><strong>Rotace:</strong></p>
+                    <button id="rotate90Btn">↻ 90°</button>
+                    <button id="rotate180Btn">↻ 180°</button>
+                    <button id="rotate270Btn">↻ 270°</button>
+                    
+                    <p style="margin-top: 10px;"><strong>Akce:</strong></p>
+                    <button id="copyBtn">📋 Kopírovat (Ctrl+C)</button>
+                    <button id="deleteBtn">🗑️ Smazat (Delete)</button>
+                    
+                    <p style="margin-top: 10px;"><strong>Zarovnání:</strong></p>
+                    <button id="alignTopBtn">⬆️ Nahoru</button>
+                    <button id="alignCenterVBtn">↕️ Střed</button>
+                    <button id="alignBottomBtn">⬇️ Dolů</button>
+                    <button id="alignLeftBtn">⬅️ Vlevo</button>
+                    <button id="alignCenterHBtn">↔️ Střed</button>
+                    <button id="alignRightBtn">➡️ Vpravo</button>
+                </div>
+            </div>
+
+            <!-- 5. SPRÁVA PROJEKTU -->
+            <div class="control-section">
+                <h2>5. Správa Projektu</h2>
+                <button id="undoBtn">↶ Krok zpět (Ctrl+Z)</button>
+                <button id="redoBtn">↷ Krok vpřed (Ctrl+Y)</button>
+                <div style="margin-top: 10px;">
+                    <button id="saveProjectBtn">💾 Uložit projekt</button>
+                    <button id="loadProjectBtn">📂 Načíst projekt</button>
+                    <input type="file" id="projectFileInput" accept=".json" style="display: none;">
+                </div>
+            </div>
+
+            <!-- 6. EXPORT -->
+            <div class="control-section">
+                <h2>6. Export</h2>
+                <button class="download-btn" id="downloadBtn">📥 Stáhnout tapetu (PNG)</button>
+            </div>
+
+            <!-- 7. KLAVESOVÉ ZKRATKY -->
+            <div class="control-section">
+                <h2>7. Klávesové Zkratky</h2>
+                <ul class="controls-list">
+                    <li><strong>Šipky:</strong> Posouvání vybraného obrázku</li>
+                    <li><strong>Delete:</strong> Smazání vybraného obrázku</li>
+                    <li><strong>Ctrl+C:</strong> Kopírování obrázku</li>
+                    <li><strong>Ctrl+V:</strong> Vložení kopie</li>
+                    <li><strong>Ctrl+Z:</strong> Krok zpět</li>
+                    <li><strong>Ctrl+Y:</strong> Krok vpřed</li>
+                    <li><strong>Kolečko myši:</strong> Změna velikosti</li>
+                </ul>
+            </div>
+        </div>
+
+         
+
+        <!-- PLÁTNO -->
+        <div class="canvas-section">
+            <h2>🎨 Tvoje Plátno</h2>
+            <div id="wallpaperCanvasContainer" style="position: relative; max-width: 100%; overflow: auto; text-align: center;">
+                <div id="wallpaperCanvas">
+                    <!-- SVG mřížka -->
+                    <svg id="gridOverlay"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODÁLNÍ OKNO PRO ZPRÁVY -->
+        <div id="messageModal">
+            <p id="modalMessage"></p>
+            <button id="modalCloseBtn">Zavřít</button>
+        </div>
+    </div>
+
+    <!-- GALERIE NAHRANÝCH OBRÁZKŮ -->
+        <div class="gallery" id="galleryContainer">
+            <p style="color: #999;">Zatím žádné obrázky. Nahraj je výše!</p>
+        </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
